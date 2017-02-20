@@ -7,15 +7,40 @@
 //
 
 import UIKit
+import MMDrawerController
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
-
-
+    var centerContainer: MMDrawerController?
+    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
+        
+        let mainStoryboard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+        
+        let firstViewController = mainStoryboard.instantiateViewController(withIdentifier: "FirstView") as UIViewController
+        let centerViewController = mainStoryboard.instantiateViewController(withIdentifier: "CenterView") as! CenterViewController
+        let leftViewController = mainStoryboard.instantiateViewController(withIdentifier: "LeftSideView") as! LeftViewController
+        //     let leftViewController = mainStoryboard.instantiateViewControllerWithIdentifier("RightSideView") as! HogeViewController
+        
+        let leftSideNav = UINavigationController(rootViewController: leftViewController)
+        let centerNav = UINavigationController(rootViewController: centerViewController)
+        //     let rightNav = UINavigationController(rootViewController: rightViewController)
+        
+        centerContainer = MMDrawerController(center: centerNav, leftDrawerViewController: leftSideNav,rightDrawerViewController:nil)
+        
+        //オープン方法のモード指定
+        centerContainer!.openDrawerGestureModeMask = MMOpenDrawerGestureMode.all
+        
+        //クローズ方法のモード指定
+        centerContainer!.closeDrawerGestureModeMask = MMCloseDrawerGestureMode.all
+        
+//        window!.rootViewController = firstViewController
+        self.window?.rootViewController = firstViewController as UIViewController
+        self.window!.makeKeyAndVisible()
+        
         return true
     }
 

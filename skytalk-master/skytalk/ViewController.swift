@@ -7,8 +7,10 @@
 //
 
 import UIKit
+import MMDrawerController
 
 class ViewController: UIViewController {
+//    var myAp = UIApplication.shared.delegate as!AppDelegate
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,6 +22,10 @@ class ViewController: UIViewController {
         // Dispose of any resources that can be recreated.
     }
 
+    @IBAction func hamburgerButtonTapped(sender: AnyObject) {
+        let appDelegate:AppDelegate = UIApplication.shared.delegate as! AppDelegate
+        appDelegate.centerContainer!.toggle(MMDrawerSide.left,animated: true, completion:nil)
+    }
 
 }
 
