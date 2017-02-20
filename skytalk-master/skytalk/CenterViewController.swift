@@ -13,10 +13,26 @@ class CenterViewController: UIViewController {
         
     @IBOutlet weak var openLeft: UIButton!
     override func viewDidLoad() {
-        func openLeftMenuAction(_ sender: Any) {
-            let appDelegate:AppDelegate = UIApplication.shared.delegate as! AppDelegate
-            appDelegate.centerContainer!.toggle(MMDrawerSide.left, animated: true, completion:nil)
-        }
+        let appDelegate:AppDelegate = UIApplication.shared.delegate as! AppDelegate
+
+        let mainStoryboard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+        
+        let leftViewController = mainStoryboard.instantiateViewController(withIdentifier: "LeftSideView") as! LeftViewController
+        //     let leftViewController = mainStoryboard.instantiateViewControllerWithIdentifier("RightSideView") as! HogeViewController
+        
+        let leftSideNav = UINavigationController(rootViewController: leftViewController)
+        let centerNav = UINavigationController(rootViewController: self)
+        //     let rightNav = UINavigationController(rootViewController: rightViewController)
+        
+        appDelegate.centerContainer = MMDrawerController(center: centerNav, leftDrawerViewController: leftSideNav,rightDrawerViewController:nil)
+        
+        //オープン方法のモード指定
+        appDelegate.centerContainer!.openDrawerGestureModeMask = MMOpenDrawerGestureMode.all
+        
+        //クローズ方法のモード指定
+        appDelegate.centerContainer!.closeDrawerGestureModeMask = MMCloseDrawerGestureMode.all
+
+        
         super.viewDidLoad()
         // Do any additional setup after loading the view, typically from a nib.
     }

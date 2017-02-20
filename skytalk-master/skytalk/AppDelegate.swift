@@ -37,8 +37,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //クローズ方法のモード指定
         centerContainer!.closeDrawerGestureModeMask = MMCloseDrawerGestureMode.all
         
-//        window!.rootViewController = firstViewController
-        self.window?.rootViewController = firstViewController as UIViewController
+        window!.rootViewController = firstViewController
+//        self.window?.rootViewController = firstViewController as UIViewController
         self.window!.makeKeyAndVisible()
         
         return true
